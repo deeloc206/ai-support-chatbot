@@ -2,7 +2,7 @@
 
 A website chat assistant that answers only from the business's own help articles, cites its source, refuses off-topic requests and turns questions it can't answer into tickets.
 
-**Live demo:** https://deeloc206.github.io/ai-support-chatbot/ (edit the knowledge base on the right and ask again)
+**Live demo:** https://deeloc206.github.io/ai-support-chatbot/ (press **▶ Play the demo** for a 30-second walkthrough, then try it yourself)
 
 > Demo project with sample data (a fictional bike shop). The live demo uses in-browser retrieval and templated answers so it works without API keys; in production the answer is written by Claude or OpenAI from the retrieved articles via the n8n workflow in `n8n/`.
 
@@ -35,7 +35,7 @@ Vanilla JS widget · n8n · Claude or OpenAI · Google Sheets (tickets). For lar
 ## Repository
 | Path | What |
 |---|---|
-| `index.html`, `app.js`, `engine.js` | Live demo page (static, GitHub Pages) |
+| `index.html`, `app.js`, `engine.js`, `guide.js`, `guide.css` | Live demo page with the guided walkthrough (static, GitHub Pages) |
 | `widget/support-widget.js` | Production widget, no dependencies |
 | `n8n/support-bot.json` | Workflow: retrieval, answer, ticket webhook |
 | `n8n/knowledge-base-sample.md` | Sample knowledge base (`## Title` per article) |

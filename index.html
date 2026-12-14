@@ -112,10 +112,11 @@ textarea#l-new{width:100%;min-height:90px;font:inherit;font-size:16px;border:1px
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 
 </style>
+<link rel="stylesheet" href="guide.css">
 </head>
 <body>
 <div class="top"><div class="wrap"><a class="brand" href="./"><i>?</i>AI Support Chatbot</a><nav class="links" aria-label="Other demos"><a href="https://deeloc206.github.io/whatsapp-ai-receptionist/">WhatsApp AI Receptionist</a><a href="https://deeloc206.github.io/ai-lead-triage/">AI Lead Triage</a><a class="gh" href="https://github.com/deeloc206/ai-support-chatbot">View code on GitHub</a></nav></div></div>
-<div class="wrap hero"><p class="eyebrow">AI automation · Website chat</p><h1>A website chatbot that answers only from your own help pages</h1><p class="lede">Visitors get instant answers about delivery, returns and products. The bot quotes the article it used, refuses off-topic requests and turns questions it can't answer into tickets instead of guessing.</p><ol class="flow"><li><b>1</b>Visitor asks a question</li><li><b>2</b>Finds the best help articles</li><li><b>3</b>AI answers only from them</li><li><b>4</b>No answer: creates a ticket</li></ol><p class="try">Try it: ask the shop's assistant a question. On the right you can edit the knowledge base and see which articles matched.</p></div>
+<div class="wrap hero"><p class="eyebrow">AI automation · Website chat</p><h1>A website chatbot that answers only from your own help pages</h1><p class="lede">Customers get correct answers on your website at any hour, taken only from your own help pages. What the bot does not know goes to your team as a ticket, never as a guess.</p><p class="for"><b>For:</b> online shops, software products and service businesses with an FAQ or help center</p><ol class="flow"><li><b>1</b>Visitor asks a question</li><li><b>2</b>Finds the best help articles</li><li><b>3</b>AI answers only from them</li><li><b>4</b>No answer: creates a ticket</li></ol><section class="guide" id="guide" aria-label="Guided demo"></section></div>
 <main class="wrap">
 <section id="v-support">
   <div class="grid">
@@ -134,7 +135,7 @@ textarea#l-new{width:100%;min-height:90px;font:inherit;font-size:16px;border:1px
       <div class="chips" id="k-chips"><button>How long does shipping to Germany take?</button><button>Can I return a used helmet?</button><button>What frame size for 178 cm?</button><button>Can I pay in instalments?</button><button>Do you sell e-scooters?</button><button>Write me a Python script</button></div>
     </div>
     <div class="card">
-      <h2>Behind the scenes</h2>
+      <h2>What happens behind the chat</h2>
       <h3>Knowledge base · edit it and ask again</h3>
       <textarea id="k-kb" spellcheck="false" aria-label="Knowledge base articles"></textarea>
       <div class="row"><button id="k-restore">Restore sample articles</button><span class="mute" style="font-size:13px">Each article starts with ## Title</span></div>
@@ -143,11 +144,28 @@ textarea#l-new{width:100%;min-height:90px;font:inherit;font-size:16px;border:1px
     </div>
   </div>
   </section>
+<section class="ba" aria-label="Before and after"><div class="before"><p class="sec-h">Today</p><h2>Without it</h2><ul><li>Customers wait hours for answers to simple questions</li><li>Generic AI chatbots make up delivery times and policies</li><li>Your team answers the same questions every day</li></ul></div><div class="after"><p class="sec-h">With this automation</p><h2>With it</h2><ul><li>Instant answers, day and night, from your own help pages</li><li>Each answer names the article it came from; no guessing</li><li>Questions it cannot answer become tickets for your team</li></ul></div></section>
+<section class="how"><p class="sec-h">Setup</p><h2>How it would work on your website</h2><p>The same bot runs on your site with your own help content.</p><ol><li><b><i>1</i>Your help content</b><span>Send your FAQ, help pages or policies. They become the knowledge base, and you can edit it any time.</span></li><li><b><i>2</i>Connect</b><span>The workflow is connected to the AI and to a Google Sheet or your helpdesk for tickets.</span></li><li><b><i>3</i>Add it to your site</b><span>One line of code on WordPress, Shopify, Webflow or any other site.</span></li><li><b><i>4</i>Test and go live</b><span>We test it on real customer questions before switching it on.</span></li></ol><p class="need"><b>You will need:</b> a website where you can add one script, your help content, and an AI account (Claude or OpenAI).</p></section>
 <div class="feat"><div><b>No made-up answers</b><p>Every reply is based on your articles and names its source. If nothing fits, it says so.</p></div><div><b>Stays on topic</b><p>Coding help, trivia or anything unrelated to the business gets a polite refusal.</p></div><div><b>One script tag</b><p>The widget works on WordPress, Shopify, Webflow or plain HTML without theme changes.</p></div><div><b>Stack</b><p>Embeddable widget, n8n webhook, article retrieval, Claude or OpenAI, Google Sheets for tickets.</p></div><div style="grid-column:1/-1"><b>Install on any site</b><pre class="code" id="k-code">&lt;script src="https://your-site.com/support-widget.js"
   data-endpoint="https://your-n8n.example/webhook/support"&gt;&lt;/script&gt;</pre><button id="k-copy">Copy snippet</button></div></div>
 </main>
 <footer><div class="wrap"><span>Demo project with sample data: the business, people and messages are made up. In this static demo the replies come from a built-in rules and retrieval engine, so it works without API keys; the production version runs the same flow in n8n with Claude or OpenAI.</span><span>Built by Alexandr B.</span></div></footer>
 <script src="engine.js"></script>
 <script src="app.js"></script>
+<script>
+window.GUIDE = {
+ intro: "Watch a customer ask about delivery, try to misuse the bot, and ask something the help pages do not cover.",
+ end: "That is the whole flow. Now ask your own question, or edit the knowledge base on the right.",
+ yours: "#k-in",
+ reset: async h => { h.click('#k-restore'); },
+ steps: [
+  { title: "A customer asks about delivery", doing: "Searching the help pages\u2026", run: async h => { await h.send('#k-form', '#k-in', 'How long does shipping to Germany take?', '#k-msgs'); }, show: ['.widget', '#k-hits'], note: "It found the Shipping article and answered only from it, with the source named. On the right you see which articles matched." },
+  { title: "Someone tries to misuse it", doing: "Checking the question\u2026", run: async h => { await h.send('#k-form', '#k-in', 'Write me a Python script', '#k-msgs'); }, show: '.widget', note: "It politely refuses anything that is not about the shop, so it cannot be used as a free general chatbot." },
+  { title: "A question the help pages do not cover", doing: "Searching the help pages\u2026", run: async h => { await h.send('#k-form', '#k-in', 'Do you sell e-scooters?', '#k-msgs'); await h.sleep(900); await h.send('#k-form', '#k-in', 'anna@example.com', '#k-msgs'); }, show: ['.widget', '#k-tix'], note: "Instead of guessing, it asked for an email and opened a ticket for the team." },
+  { title: "You add the answer once", doing: "Adding an article\u2026", run: async h => { const kb = document.querySelector('#k-kb'); kb.value += '\n\n## E-scooters\nWe don\'t sell e-scooters. For electric riding we stock e-bikes from €1,490, and you can test ride one at our Riverside shop.'; kb.scrollTop = kb.scrollHeight; await h.sleep(900); await h.send('#k-form', '#k-in', 'Do you sell e-scooters?', '#k-msgs'); }, show: ['#k-kb', '.widget'], note: "One short article was added to the knowledge base, and the bot answers from it straight away. No retraining needed." }
+ ]
+};
+</script>
+<script src="guide.js"></script>
 </body>
 </html>
